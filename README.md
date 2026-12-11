@@ -1,16 +1,24 @@
 # Interactive Data Visualization with R Shiny
 
-Three apps built for STAT 436 (Statistical Data Visualization) at the University of Wisconsin–Madison.
+Three interactive web apps for exploring food and nutrition data. Built with R Shiny, ggplot2, Plotly, ggiraph, and CSS for UW–Madison’s Statistical Data Visualization course.
 
-| App | Interactive features | Live demo |
+## Live demos
+
+| App | What you can explore | Links |
 | --- | --- | --- |
-| [Fast Food Nutrition Explorer (HW2)](hw2-fast-food-explorer.R) | Explore calorie and protein trade-offs with linked plots, OLS and LOESS trends, and top-N menu item rankings. | [Open app](https://jeffzhang404.shinyapps.io/JZ_STAT436HW2_FastFood/) |
-| [Cheese Fat Percentage Explorer (HW3)](hw3-cheese-explorer.R) | Compare fat percentage by cheese type or texture and filter by fat range, vegetarian status, flavor, or aroma. | [Open app](https://jeffzhang404.shinyapps.io/436_HW3_Cheese/) |
-| [Fast Food PCA and Clustering (HW5)](hw5-fast-food-pca.R) | Select nutrition features, change the number of k-means clusters, and inspect PCA loadings and cluster profiles. | [Open app](https://jeffzhang404.shinyapps.io/JZ_436_HW5_FastFoodExplorerPlus/) |
+| **Fast Food Nutrition Explorer** | Compare calories, protein, and other nutrients across restaurants. Switch between linear and LOESS trends or rank menu items by a selected metric. | [Live demo](https://jeffzhang404.shinyapps.io/JZ_STAT436HW2_FastFood/) · [Source](hw2-fast-food-explorer.R) |
+| **Cheese Fat Percentage Explorer** | Compare fat content by cheese type or texture. Filter by fat range, vegetarian status, flavor, and aroma. | [Live demo](https://jeffzhang404.shinyapps.io/436_HW3_Cheese/) · [Source](hw3-cheese-explorer.R) |
+| **Fast Food Clustering Explorer** | Choose nutrition features and a cluster count, then inspect how the results change through a PCA plot, loading arrows, and cluster profiles. | [Live demo](https://jeffzhang404.shinyapps.io/JZ_436_HW5_FastFoodExplorerPlus/) · [Source](hw5-fast-food-pca.R) |
+
+## Frontend engineering
+
+- **Event handling and UI state.** Chart clicks update the corresponding detail panels. In the Nutrition Explorer, changing a filter clears the selected item and returns the panel to a summary of the current results.
+- **Reactive data flow.** The Clustering Explorer separates filtering, feature preparation, PCA, and k-means into reactive steps. Charts, axis labels, and cluster profiles update from the current inputs.
+- **Responsive layouts and UI feedback.** The Nutrition Explorer uses CSS media queries to reflow its controls on narrower screens. The Cheese Explorer shows an actionable message when filters match no records, and each app provides a way to reset its controls.
 
 ## Run locally
 
-Install the R packages once, then run an app from the repository root.
+Install the dependencies in R, then run one of the following commands from the repository root.
 
 ```r
 install.packages(c(
@@ -23,7 +31,7 @@ shiny::runApp("hw2-fast-food-explorer.R")
 # shiny::runApp("hw5-fast-food-pca.R")
 ```
 
-## Data
+## Data sources
 
-- **HW2 and HW5** use the same [Fastfood Nutrition dataset](https://www.kaggle.com/datasets/ulrikthygepedersen/fastfood-nutrition) by Ulrik Thyge Pedersen. Both read [fastfood.csv](fastfood.csv), whose 515 rows match the data fields in [TidyTuesday's fast-food dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2018/2018-09-04/fastfood_calories.csv).
-- **HW3** reads [cheeses.csv](cheeses.csv) from [TidyTuesday's June 4, 2024 cheese dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-06-04/readme.md), sourced from [Cheese.com](https://www.cheese.com/).
+- [fastfood.csv](fastfood.csv) is shared by both fast-food apps. The dataset was obtained from [Fastfood Nutrition by Ulrik Thyge Pedersen](https://www.kaggle.com/datasets/ulrikthygepedersen/fastfood-nutrition), and its 515 records match the corresponding fields in [TidyTuesday’s fast-food dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2018/2018-09-04/fastfood_calories.csv).
+- [cheeses.csv](cheeses.csv) comes from [TidyTuesday’s June 4, 2024 dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-06-04/readme.md), sourced from [Cheese.com](https://www.cheese.com/).
