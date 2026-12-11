@@ -10,11 +10,11 @@ Three interactive web apps for exploring food and nutrition data. Built with R S
 | **Cheese Fat Percentage Explorer** | Compare fat content by cheese type or texture. Filter by fat range, vegetarian status, flavor, and aroma. | [Live demo](https://jeffzhang404.shinyapps.io/436_HW3_Cheese/) · [Source](hw3-cheese-explorer.R) |
 | **Fast Food Clustering Explorer** | Choose nutrition features and a cluster count, then inspect how the results change through a PCA plot, loading arrows, and cluster profiles. | [Live demo](https://jeffzhang404.shinyapps.io/JZ_436_HW5_FastFoodExplorerPlus/) · [Source](hw5-fast-food-pca.R) |
 
-## Frontend engineering
+## Visualization and Web Development
 
 - **Event handling and UI state.** Chart clicks update the corresponding detail panels. In the Nutrition Explorer, changing a filter clears the selected item and returns the panel to a summary of the current results.
 - **Reactive data flow.** The Clustering Explorer separates filtering, feature preparation, PCA, and k-means into reactive steps. Charts, axis labels, and cluster profiles update from the current inputs.
-- **Responsive layouts and UI feedback.** The Nutrition Explorer uses CSS media queries to reflow its controls on narrower screens. The Cheese Explorer shows an actionable message when filters match no records, and each app provides a way to reset its controls.
+- **Dashboard layout and visual design.** Organized each app around a control panel, a main chart, and details or summaries below the chart. In the Nutrition Explorer, embedded CSS stacks the panels on narrower screens. In the Cheese Explorer, point fills approximate the recorded cheese colors, with outlines that keep pale points visible. In the Clustering Explorer, distinct cluster colors are paired with legend labels that describe each group’s nutritional profile.
 
 ## Run locally
 
